@@ -1,58 +1,38 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import Logo from './Logo';
 import { Menu, X, ArrowRight, ChevronRight } from 'lucide-react';
 
 export default function Navbar() {
+  const pathname = usePathname();
+
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Services', href: '#services' },
-    { name: 'About', href: '#about' },
-    { name: 'Process', href: '#process' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '/' },
+    { name: 'Services', href: '/services' },
+    { name: 'About', href: '/about' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 15) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-
-      const sections = ['home', 'services', 'about', 'process', 'pricing', 'contact'];
-      const scrollPosition = window.scrollY + 180;
-
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
-          }
-        }
-      }
+      setScrolled(window.scrollY > 15);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = (e, href) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
-    const targetId = href.replace('#', '');
-    const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+  const checkActive = (href) => {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname?.startsWith(`${href}/`);
   };
 
   return (
@@ -65,19 +45,19 @@ export default function Navbar() {
     >
       <div className="section-container flex items-center justify-between">
         {/* Logo */}
-        <a href="#home" onClick={(e) => handleNavClick(e, '#home')} className="flex items-center">
+        <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center">
           <Logo height={44} />
-        </a>
+        </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-1.5 bg-slate-100/90 p-1.5 rounded-full border border-slate-200/80">
           {navLinks.map((link) => {
-            const isActive = activeSection === link.href.replace('#', '');
+            const isActive = checkActive(link.href);
             return (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
+                onClick={() => setMobileMenuOpen(false)}
                 className={`px-4 sm:px-5 py-2 rounded-full text-sm font-semibold transition-all duration-150 ${
                   isActive
                     ? 'text-white bg-brand-blue shadow-sm'
@@ -85,21 +65,21 @@ export default function Navbar() {
                 }`}
               >
                 {link.name}
-              </a>
+              </Link>
             );
           })}
         </nav>
 
         {/* Right CTA Button */}
         <div className="hidden md:flex items-center gap-3">
-          <a
-            href="#contact"
-            onClick={(e) => handleNavClick(e, '#contact')}
+          <Link
+            href="/contact"
+            onClick={() => setMobileMenuOpen(false)}
             className="group relative inline-flex items-center justify-center px-5 sm:px-6 py-2.5 rounded-full font-bold text-sm text-white bg-brand-blue hover:bg-brand-blue-dark shadow-md hover:shadow-lg transition-all duration-200 active:scale-95"
           >
             <span>Get a Quote</span>
             <ArrowRight className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:translate-x-1" />
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Hamburger Menu Toggle */}
@@ -123,17 +103,17 @@ export default function Navbar() {
       {/* Mobile Drawer Menu */}
       <div
         className={`md:hidden absolute inset-x-0 top-full bg-white z-50 border-b border-slate-200 shadow-2xl transition-all duration-250 ease-in-out origin-top overflow-hidden ${
-          mobileMenuOpen ? 'max-h-[420px] opacity-100 py-5' : 'max-h-0 opacity-0 py-0 border-none'
+          mobileMenuOpen ? 'max-h-[480px] opacity-100 py-5' : 'max-h-0 opacity-0 py-0 border-none'
         }`}
       >
         <div className="section-container flex flex-col gap-2.5">
           {navLinks.map((link) => {
-            const isActive = activeSection === link.href.replace('#', '');
+            const isActive = checkActive(link.href);
             return (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
+                onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold transition-all ${
                   isActive
                     ? 'bg-blue-50 text-brand-blue border border-blue-200'
@@ -142,18 +122,18 @@ export default function Navbar() {
               >
                 <span>{link.name}</span>
                 <ChevronRight className="w-5 h-5 opacity-50" />
-              </a>
+              </Link>
             );
           })}
           <div className="pt-3 mt-1 border-t border-slate-100">
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
+            <Link
+              href="/contact"
+              onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-center font-bold text-sm text-white bg-brand-blue shadow-md active:scale-95"
             >
               <span>Get a Quote</span>
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </Link>
           </div>
         </div>
       </div>

@@ -1,13 +1,24 @@
 'use client';
 
 import React from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import Logo from './Logo';
 import { ArrowRight, ShieldCheck, Github, Linkedin, Twitter, Mail } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function Footer() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHomePage = pathname === '/';
+
   const handleNavClick = (e, href) => {
+    if (!href || !href.startsWith('#')) return;
     e.preventDefault();
+    if (!isHomePage) {
+      router.push(`/${href}`);
+      return;
+    }
     const targetId = href.replace('#', '');
     const element = document.getElementById(targetId);
     if (element) {
@@ -16,25 +27,26 @@ export default function Footer() {
   };
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Services', href: '#services' },
-    { name: 'About', href: '#about' },
+    { name: 'Home', href: '/' },
+    { name: 'Services', href: '/services' },
+    { name: 'About', href: '/about' },
     { name: 'Process', href: '#process' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   const serviceLinks = [
-    { name: 'Website Development', href: '#services' },
-    { name: 'Web Applications', href: '#services' },
-    { name: 'Android Apps', href: '#services' },
-    { name: 'iOS Apps', href: '#services' },
+    { name: 'Website Development', href: '/services' },
+    { name: 'Web Applications', href: '/services' },
+    { name: 'Android Apps', href: '/services' },
+    { name: 'iOS Apps', href: '/services' },
   ];
 
   const socialLinks = [
-    { name: 'LinkedIn Profile', icon: <Linkedin className="w-4 h-4 text-sky-400" />, href: '#contact' },
-    { name: 'GitHub Showcase', icon: <Github className="w-4 h-4 text-slate-300" />, href: '#contact' },
-    { name: 'Twitter / X', icon: <Twitter className="w-4 h-4 text-blue-400" />, href: '#contact' },
-    { name: 'Email Inquiry', icon: <Mail className="w-4 h-4 text-brand-red" />, href: '#contact' },
+    { name: 'LinkedIn Profile', icon: <Linkedin className="w-4 h-4 text-sky-400" />, href: 'https://www.linkedin.com/company/computikal/' },
+    { name: 'GitHub Showcase', icon: <Github className="w-4 h-4 text-slate-300" />, href: 'https://github.com/computikal/' },
+    { name: 'Twitter / X', icon: <Twitter className="w-4 h-4 text-blue-400" />, href: 'https://x.com/computikal' },
+    { name: 'Email Inquiry', icon: <Mail className="w-4 h-4 text-brand-red" />, href: 'mailto:mail@computikal.com' },
   ];
 
   return (
@@ -78,14 +90,24 @@ export default function Footer() {
             <ul className="space-y-2">
               {navLinks.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className="text-slate-400 hover:text-white transition-colors duration-150 inline-flex items-center gap-2 group text-xs sm:text-sm font-semibold"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-600 group-hover:bg-brand-blue transition-colors"></span>
-                    <span>{link.name}</span>
-                  </a>
+                  {link.href.startsWith('/') ? (
+                    <Link
+                      href={link.href}
+                      className="text-slate-400 hover:text-white transition-colors duration-150 inline-flex items-center gap-2 group text-xs sm:text-sm font-semibold"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-slate-600 group-hover:bg-brand-blue transition-colors"></span>
+                      <span>{link.name}</span>
+                    </Link>
+                  ) : (
+                    <a
+                      href={isHomePage ? link.href : `/${link.href}`}
+                      onClick={(e) => handleNavClick(e, link.href)}
+                      className="text-slate-400 hover:text-white transition-colors duration-150 inline-flex items-center gap-2 group text-xs sm:text-sm font-semibold"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-slate-600 group-hover:bg-brand-blue transition-colors"></span>
+                      <span>{link.name}</span>
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -105,28 +127,26 @@ export default function Footer() {
             <ul className="space-y-2 mb-3">
               {serviceLinks.map((link, idx) => (
                 <li key={idx}>
-                  <a
+                  <Link
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
                     className="text-slate-400 hover:text-white transition-colors duration-150 inline-flex items-center gap-2 group text-xs sm:text-sm font-semibold"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-slate-600 group-hover:bg-brand-red transition-colors"></span>
                     <span>{link.name}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
 
             {/* CTA Button Positioned Under Services */}
             <div className="pt-1">
-              <a
-                href="#contact"
-                onClick={(e) => handleNavClick(e, '#contact')}
+              <Link
+                href="/contact"
                 className="inline-flex items-center justify-center px-5 py-2.5 rounded-full font-semibold text-xs sm:text-sm text-white bg-brand-blue hover:bg-brand-blue-dark shadow-sm transition-all active:scale-95 group"
               >
                 <span>Start a Project</span>
                 <ArrowRight className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:translate-x-1" />
-              </a>
+              </Link>
             </div>
           </motion.div>
 
@@ -148,7 +168,8 @@ export default function Footer() {
                 <li key={idx}>
                   <a
                     href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
+                    target={item.href.startsWith('http') ? '_blank' : undefined}
+                    rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                     className="text-slate-400 hover:text-white transition-colors duration-150 inline-flex items-center gap-2.5 group text-xs sm:text-sm font-semibold"
                   >
                     <span className="p-1 rounded-md bg-slate-900 border border-slate-800 group-hover:border-slate-700 transition-colors">

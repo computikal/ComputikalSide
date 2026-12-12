@@ -92,11 +92,14 @@ export default function ServiceModal({ service, isOpen, onClose }) {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-100">
           <p className="text-[11px] text-slate-500 font-mono">Custom scope based on your requirements.</p>
           <a
-            href="#contact"
-            onClick={() => {
+            href="/contact"
+            onClick={(e) => {
               onClose();
               const contactEl = document.getElementById('contact');
-              if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
+              if (contactEl) {
+                e.preventDefault();
+                contactEl.scrollIntoView({ behavior: 'smooth' });
+              }
             }}
             className="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2 rounded-full font-semibold text-xs text-white bg-brand-blue hover:bg-brand-blue-dark transition-all shadow-sm active:scale-95"
           >

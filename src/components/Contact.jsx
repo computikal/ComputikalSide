@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Send, CheckCircle2, AlertCircle, Mail, Clock, ShieldCheck, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import toast, { Toaster } from 'react-hot-toast';
+import emailjs from '@emailjs/browser';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -86,13 +87,31 @@ export default function Contact() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
     setIsSubmitting(true);
 
-    setTimeout(() => {
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_8nhkmzj';
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'template_e8tjcua';
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'Z2jbon80j9A5uNVsN';
+
+    const templateParams = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      service: formData.service,
+      details: formData.details,
+    };
+
+    try {
+      if (!publicKey || publicKey === 'your_public_key_here') {
+        throw new Error('EmailJS Public Key is missing. Please add it to your .env file.');
+      }
+
+      await emailjs.send(serviceId, templateId, templateParams, publicKey);
+
       setIsSubmitting(false);
       setSubmitted(true);
       toast.success('Your inquiry has been submitted successfully!', {
@@ -105,7 +124,21 @@ export default function Contact() {
           padding: '12px 20px',
         },
       });
-    }, 600);
+    } catch (error) {
+      console.error('EmailJS error:', error);
+      setIsSubmitting(false);
+      const errorMessage = error?.text || error?.message || 'Failed to send inquiry. Please try again.';
+      toast.error(errorMessage, {
+        duration: 5000,
+        style: {
+          background: '#ef4444',
+          color: '#fff',
+          fontWeight: '600',
+          borderRadius: '12px',
+          padding: '12px 20px',
+        },
+      });
+    }
   };
 
   const resetForm = () => {
