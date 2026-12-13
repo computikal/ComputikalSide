@@ -1,19 +1,11 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { ArrowRight, MessageSquare, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function CTA() {
-  const handleNavClick = (e, href) => {
-    e.preventDefault();
-    const targetId = href.replace('#', '');
-    const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <section className="relative py-12 bg-white border-b border-slate-200/80 overflow-hidden">
       <div className="section-container relative z-10">
@@ -48,23 +40,21 @@ export default function CTA() {
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-sm mx-auto">
-              <a
-                href="#contact"
-                onClick={(e) => handleNavClick(e, '#contact')}
+              <Link
+                href="/contact"
                 className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-full font-semibold text-xs sm:text-sm text-white bg-brand-blue hover:bg-brand-blue-dark shadow-lg shadow-brand-blue/30 transition-all duration-200 group active:scale-95 border border-blue-400/30"
               >
                 <span>Get a Quote</span>
                 <ArrowRight className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:translate-x-1" />
-              </a>
+              </Link>
 
-              <a
-                href="#contact"
-                onClick={(e) => handleNavClick(e, '#contact')}
+              <Link
+                href="/contact"
                 className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-full font-semibold text-xs sm:text-sm text-slate-200 bg-slate-800/90 hover:bg-slate-700 border border-slate-700 transition-all duration-200 active:scale-95"
               >
                 <MessageSquare className="w-3.5 h-3.5 mr-1.5 text-brand-red" />
                 <span>Contact Us</span>
-              </a>
+              </Link>
             </div>
 
           </div>
