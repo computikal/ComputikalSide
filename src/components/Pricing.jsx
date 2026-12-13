@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Layers, Sliders, Cpu, ArrowRight, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function Pricing() {
+  const router = useRouter();
   const [selectedServiceType, setSelectedServiceType] = useState('web-app');
   const [selectedComplexity, setSelectedComplexity] = useState('moderate');
   const [selectedFeatures, setSelectedFeatures] = useState(['auth', 'dashboard']);
@@ -47,6 +49,8 @@ export default function Pricing() {
     const contactEl = document.getElementById('contact');
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      router.push('/contact');
     }
   };
 

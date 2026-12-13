@@ -1,16 +1,21 @@
 'use client';
 
 import React from 'react';
+import { useRouter } from 'next/navigation';
 import { ArrowRight, Globe, Smartphone, Layers, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function Hero() {
+  const router = useRouter();
+
   const handleNavClick = (e, href) => {
     e.preventDefault();
     const targetId = href.replace('#', '');
     const element = document.getElementById(targetId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      router.push(`/${targetId === 'home' ? '' : targetId}`);
     }
   };
 

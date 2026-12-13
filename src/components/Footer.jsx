@@ -64,9 +64,9 @@ export default function Footer() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-4 space-y-3.5"
           >
-            <a href="#home" onClick={(e) => handleNavClick(e, '#home')} className="inline-block bg-white px-2.5 py-1 rounded-lg shadow-xs">
+            <Link href="/" className="inline-block bg-white px-2.5 py-1 rounded-lg shadow-xs">
               <Logo height={32} />
-            </a>
+            </Link>
             <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm">
               Building accessible, reliable and cost-effective digital solutions for modern businesses.
             </p>
