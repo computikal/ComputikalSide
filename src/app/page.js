@@ -7,6 +7,7 @@ import WhyComputikal from '@/components/WhyComputikal';
 import About from '@/components/About';
 import Process from '@/components/Process';
 import Pricing from '@/components/Pricing';
+import BlogSection from '@/components/BlogSection';
 import CTA from '@/components/CTA';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
@@ -21,6 +22,7 @@ export default function Home() {
       <About />
       <Process />
       <Pricing />
+      <BlogSection />
       <CTA />
       <Contact />
       <Footer />
