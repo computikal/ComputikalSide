@@ -188,13 +188,9 @@ export default function BlogListClient({ blogs }) {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {gridBlogs.map((blog, idx) => (
+              {gridBlogs.map((blog) => (
                 <motion.article
                   key={blog.slug}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.4, delay: idx * 0.05 }}
                 >
                   <Link
                     href={`/blog/${blog.slug}`}

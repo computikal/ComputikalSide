@@ -45,16 +45,12 @@ export default function BlogSection() {
 
         {/* Blog Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredBlogs.map((blog, idx) => (
+          {featuredBlogs.map((blog) => (
             <motion.article
               key={blog.slug}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
             >
               <Link
-                href="/blog"
+                href={`/blog/${blog.slug}`}
                 className="group h-full flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200 card-animated"
               >
                 <div>
